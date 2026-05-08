@@ -1,0 +1,21 @@
+# Profissão Trader — robots.txt
+# Permite indexação geral, aponta sitemap.
+
+User-agent: *
+Allow: /
+Disallow: /squads/
+
+# Bloqueia AI scrapers que não trazem tráfego (deixa Googlebot/Bing/Meta livres)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://profissaotrader.com.br/sitemap.xml

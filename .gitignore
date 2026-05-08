@@ -1,0 +1,22 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs e temporários
+*.log
+*.tmp
+.cache/
+
+# Variáveis de ambiente (futuras)
+.env
+.env.local
+
+# Material interno fora do escopo da landing
+squads/

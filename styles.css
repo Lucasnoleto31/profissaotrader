@@ -1,0 +1,1975 @@
+/* =============================================================
+   PROFISSÃO TRADER — Landing Page
+   Sistema de design inspirado em plataformas de trading
+   (Binance, TradingView, Nelogica) — preto/grafite + verde
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. RESET + BASE
+   ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Acessibilidade — esconder visualmente mas manter para screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Honeypot anti-bot — visualmente fora da tela, mas não display:none
+   (alguns bots ignoram campos com display:none). Não capturado por leitores
+   de tela por causa do aria-hidden e tabindex=-1. */
+.honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* -------------------------------------------------------------
+   2. DESIGN TOKENS
+   Inspiração: TradingView dark theme + acentos verdes financeiros
+   ------------------------------------------------------------- */
+:root {
+  /* Tipografia — toda a hierarquia em Inter, com pesos diferentes pra criar
+     contraste editorial. Mono fica reservado pros números (cotações, countdown). */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  /* Background — light theme com contraste real entre páginas e cartões.
+     O fundo do site é cinza claro pra que cards brancos saltem visualmente. */
+  --bg: #EEF1F6;
+  --bg-elevated: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F7F9FC;
+
+  /* Borders / dividers — visíveis em fundo claro */
+  --border: #D2D9E2;
+  --border-strong: #A8B2C0;
+
+  /* Text — preto firme + cinza chumbo pra hierarquia clara */
+  --text: #0B1118;
+  --text-muted: #3A4452;
+  --text-dim: #6B7585;
+
+  /* Trading colors — escurecidos pra contrastar com fundo claro */
+  --green: #008236;
+  --green-bright: #00A341;
+  --green-glow: rgba(0, 130, 54, 0.18);
+  --green-soft: rgba(0, 130, 54, 0.10);
+  --red: #C42E48;
+  --red-soft: rgba(196, 46, 72, 0.10);
+
+  /* Layout */
+  --container: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Sombras — em duas camadas pra ler bem sobre fundo claro */
+  --shadow-card: 0 1px 2px rgba(15, 20, 25, 0.06), 0 8px 24px rgba(15, 20, 25, 0.08);
+  --shadow-cta: 0 8px 28px rgba(0, 130, 54, 0.32);
+
+  /* Transições */
+  --t-fast: 150ms ease;
+  --t-base: 250ms ease;
+}
+
+/* -------------------------------------------------------------
+   3. UTILITÁRIOS
+   ------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-green { color: var(--green-bright); }
+.text-red { color: var(--red); }
+
+.highlight {
+  color: var(--green-bright);
+  position: relative;
+  white-space: nowrap;
+}
+
+.strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 3px;
+  color: var(--text-muted);
+}
+
+/* "Bolinha vermelha pulsante" no estilo "AO VIVO" da Bloomberg */
+.dot-live {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 0 var(--red);
+  animation: pulse 1.6s infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(255, 59, 92, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); }
+}
+
+/* Eyebrow — linha decorativa estilo "edital financeiro".
+   Não é pílula: é uma régua + texto monoespaçado. Identidade
+   editorial, sem cara de SaaS. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-bottom: 22px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Quando o eyebrow está alinhado à esquerda, só uma régua à direita */
+.section__title--left ~ .eyebrow,
+.authority .eyebrow {
+  margin-left: 0;
+}
+
+.eyebrow--red {
+  color: var(--red);
+}
+
+/* -------------------------------------------------------------
+   4. BOTÕES
+   ------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 16px 26px;
+  border-radius: 0;
+  transition: transform var(--t-fast), background var(--t-fast), color var(--t-fast);
+  white-space: nowrap;
+}
+
+.btn--lg {
+  padding: 20px 28px;
+  font-size: 17px;
+  border-radius: 0;
+}
+
+.btn--primary {
+  background: var(--text);
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  font-weight: 800;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--text);
+}
+
+.btn--primary:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.btn--primary:active {
+  transform: translateY(1px);
+}
+
+/* -------------------------------------------------------------
+   5. SEÇÕES — Estrutura básica
+   ------------------------------------------------------------- */
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+
+@media (min-width: 968px) {
+  .section { padding: 120px 0; }
+}
+
+.section--dark { background: var(--bg); }
+.section--darker { background: var(--bg-elevated); }
+
+.section__header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 64px;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.8vw, 54px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.section__title--left {
+  text-align: left;
+}
+
+.section__sub {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* -------------------------------------------------------------
+   6. NAV + BRAND SYSTEM
+   Componente .brand é reutilizado no nav e no footer.
+   ------------------------------------------------------------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  position: relative;
+  z-index: 5;
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .nav { padding: 22px 40px; }
+}
+
+/* ---- Brand (logomark + wordmark + tagline) ---- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand__mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 200, 83, 0.25));
+  transition: transform var(--t-base);
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.brand__name strong {
+  font-weight: 800;
+}
+
+.brand__tagline {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--green-bright);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Versão grande (footer / hero secundária) */
+.brand--lg .brand__mark { width: 52px; height: 52px; }
+.brand--lg .brand__name { font-size: 22px; }
+.brand--lg .brand__tagline { font-size: 12px; margin-top: 4px; }
+
+/* Lado direito do nav — agrupa countdown + AO VIVO */
+.nav__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Mini-countdown no nav — linha de cotação editorial, sem pílula.
+   Estética de jornal financeiro: rótulo discreto + número em mono. */
+.nav__countdown {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.nav__countdown:hover {
+  border-bottom-color: var(--green);
+}
+
+.nav__countdown:hover .nav__countdown-arrow {
+  transform: translateX(4px);
+}
+
+.nav__countdown-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nav__countdown-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green-bright);
+}
+
+.nav__countdown-arrow {
+  color: var(--green-bright);
+  font-weight: 700;
+  transition: transform var(--t-base);
+}
+
+@media (max-width: 480px) {
+  .nav__countdown-label { display: none; }
+}
+
+/* ---- Ticker decorativo ---- */
+.ticker {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.ticker__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+  padding-left: 40px;
+}
+
+.ticker__track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ticker__track .up {
+  color: var(--green-bright);
+  font-style: normal;
+  font-size: 10px;
+}
+
+.ticker__track .down {
+  color: var(--red);
+  font-style: normal;
+  font-size: 10px;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation: none; }
+}
+
+/* -------------------------------------------------------------
+   7. HERO — Acima da dobra
+   ------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Padrão de grid + gradiente no fundo da hero — estética de chart */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    /* gradiente vertical com leve tom verde — profundidade */
+    linear-gradient(180deg, rgba(0, 200, 83, 0.05) 0%, transparent 50%, rgba(0, 200, 83, 0.03) 100%),
+    /* grade fina como gráfico — cinza muito sutil sobre branco */
+    linear-gradient(rgba(15, 20, 25, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 20, 25, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: 0 0, 0 0, 0 0;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse at center top, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center top, black 40%, transparent 80%);
+}
+
+/* Brilho verde sutil no canto superior */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--green-glow) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 968px) {
+  .hero__inner {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    padding: 60px 40px 100px;
+  }
+}
+
+.hero__content {
+  text-align: left;
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.8vw, 68px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+
+.hero__subheadline {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  max-width: 540px;
+}
+
+.hero__subheadline strong {
+  color: var(--text);
+}
+
+.hero__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.hero__bullets li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__bullets svg {
+  color: var(--green-bright);
+  flex-shrink: 0;
+}
+
+/* ---- Card de formulário no hero — editorial, sem flutuação ---- */
+.hero__form-card {
+  background: var(--bg-card);
+  border: 2px solid var(--text);
+  border-radius: 0;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha verde fina no topo do card — assinatura editorial */
+.hero__form-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  height: 4px;
+  background: var(--green);
+}
+
+.form-card__header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+/* Marca verde fina à esquerda — assinatura visual, sem pílula */
+.form-card__header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 24px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--green-bright), transparent);
+  border-radius: 2px;
+}
+
+.form-card__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  padding-left: 14px;
+  line-height: 1.1;
+}
+
+.form-card__sub { padding-left: 14px; }
+
+.form-card__sub {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.form-card__legal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 14px;
+  justify-content: center;
+}
+
+/* -------------------------------------------------------------
+   8. FORMULÁRIO — Inputs no estilo trading
+   ------------------------------------------------------------- */
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 16px;
+  color: var(--text);
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  font-family: inherit;
+}
+
+.field input::placeholder { color: var(--text-dim); }
+
+/* Estiliza o select com a mesma cara dos inputs + chevron customizado */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234A5260' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.field select:invalid {
+  /* Quando ainda mostra o placeholder ("Selecione...") */
+  color: var(--text-dim);
+}
+
+.field select option {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--green);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px var(--green-soft);
+}
+
+.field input.has-error,
+.field select.has-error {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+/* Mensagem de erro inline abaixo do campo */
+.field__error {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+  animation: error-in 200ms ease;
+}
+
+@keyframes error-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Estado de loading no botão de submit */
+.btn.is-loading {
+  cursor: wait;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.btn.is-loading > svg { display: none; }
+
+.btn.is-loading::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Para não conflitar com o pulse do .btn--primary, sobrescreve. */
+.btn--primary.is-loading::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  position: static;
+  border: 2px solid #FFFFFF;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+/* CTA Final — formulário em grid 2x2 no desktop */
+.lead-form--grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .lead-form--grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .lead-form__submit {
+    grid-column: 1 / -1;     /* Botão ocupa as duas colunas */
+    margin-top: 4px;
+  }
+}
+
+/* -------------------------------------------------------------
+   9. SEÇÃO DE DOR
+   ------------------------------------------------------------- */
+.pain__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .pain__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.pain-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 0;
+  padding: 32px 28px;
+  transition: transform var(--t-base), background var(--t-base), border-left-width var(--t-base);
+}
+
+.pain-card:hover {
+  background: var(--bg-card-hover);
+  border-left-width: 6px;
+}
+
+.pain-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: var(--red-soft);
+  color: var(--red);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.pain-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.pain-card p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Pull quote editorial — não é "alert box" SaaS */
+.pain__bridge {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  position: relative;
+}
+
+.pain__bridge::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--green);
+  margin: 0 auto 24px;
+}
+
+/* -------------------------------------------------------------
+   10. SOLUÇÃO
+   ------------------------------------------------------------- */
+.solution__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .solution__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.solution-card {
+  background: transparent;
+  border-top: 2px solid var(--text);
+  border-radius: 0;
+  padding: 28px 0 0;
+  position: relative;
+  overflow: hidden;
+  transition: border-top-color var(--t-base);
+}
+
+.solution-card:hover {
+  border-top-color: var(--green);
+}
+
+
+.solution-card__num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.16em;
+  margin-bottom: 20px;
+}
+
+.solution-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.solution-card p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------
+   11. BENEFÍCIOS
+   ------------------------------------------------------------- */
+.benefits__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .benefits__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.benefit {
+  background: transparent;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 24px 0 8px;
+  transition: border-top-color var(--t-base);
+}
+
+.benefit:hover { border-top-color: var(--green); }
+
+.benefit__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--green-soft);
+  color: var(--green-bright);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.benefit h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.benefit p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------
+   12. AUTORIDADE — Sobre o Fabricio
+   ------------------------------------------------------------- */
+.authority__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 968px) {
+  .authority__grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; }
+}
+
+.authority__photo {
+  position: relative;
+}
+
+.authority__photo-frame {
+  aspect-ratio: 4/5;
+  background: var(--bg-card);
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Sombra editorial vinda da esquerda — retrato no espaço */
+  box-shadow:
+    -16px 16px 0 var(--text),
+    -16px 16px 0 -1px var(--green);
+}
+
+.authority__photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.photo-placeholder span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Assinatura editorial abaixo da foto — substitui a pílula
+   "Trader profissional" por uma linha tipográfica com filete verde. */
+.authority__caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 2px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.caption__rule {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--green-bright);
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.caption__name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.caption__role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.authority__lead {
+  font-size: 18px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.authority__lead strong { color: var(--text); }
+
+.authority__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.authority__bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.authority__bullets svg {
+  color: var(--green-bright);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.authority__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric__num {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.metric__label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------
+   13. PROVA SOCIAL
+   ------------------------------------------------------------- */
+.testimonials {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+  .testimonials { grid-template-columns: repeat(3, 1fr); }
+}
+
+.testimonial {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 28px 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial__stars {
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+.testimonial p {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.testimonial__author strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.testimonial__author span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-bright) 100%);
+  color: #001A0A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  border-radius: 0;
+  padding: 32px 24px;
+}
+
+.proof-strip__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  padding: 0 12px;
+  border-right: 1px solid var(--border-strong);
+}
+
+.proof-strip__item:last-child { border-right: none; }
+
+.proof-strip__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.proof-strip__num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .proof-strip__num { font-size: 38px; }
+}
+
+/* -------------------------------------------------------------
+   14. URGÊNCIA — Countdown
+   ------------------------------------------------------------- */
+.urgency .section__header { margin-bottom: 32px; }
+
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.countdown__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  border-radius: 0;
+  padding: 18px 14px;
+  min-width: 84px;
+}
+
+@media (min-width: 768px) {
+  .countdown__cell {
+    padding: 20px 18px;
+    min-width: 100px;
+  }
+}
+
+.countdown__num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--green-bright);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: inline-flex;
+  gap: 1px;
+}
+
+@media (min-width: 768px) {
+  .countdown__num { font-size: 44px; }
+}
+
+/* Flip-clock: cada dígito é uma janela com duas "faces" (current/next).
+   Quando o JS troca o número, .is-flipping anima current pra cima e
+   next subindo de baixo — efeito slot machine de placar de bolsa. */
+.flip-digit {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 1em;
+  overflow: hidden;
+  text-align: center;
+  vertical-align: top;
+}
+
+.flip-digit__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-digit__face--next {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.flip-digit.is-flipping .flip-digit__face--current {
+  animation: flip-out 500ms cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
+.flip-digit.is-flipping .flip-digit__face--next {
+  animation: flip-in 500ms cubic-bezier(0.55, 0, 0.1, 1) forwards;
+}
+
+@keyframes flip-out {
+  to { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes flip-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-digit.is-flipping .flip-digit__face--current,
+  .flip-digit.is-flipping .flip-digit__face--next {
+    animation: none;
+  }
+  .flip-digit__face--current { opacity: 1; }
+  .flip-digit__face--next    { display: none; }
+}
+
+.countdown__label {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.countdown__sep {
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+@media (min-width: 768px) {
+  .countdown__sep { font-size: 36px; }
+}
+
+.urgency__date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.urgency__date svg { color: var(--green-bright); }
+
+.urgency__warn {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------
+   15. CTA FINAL
+   ------------------------------------------------------------- */
+.section--cta {
+  background:
+    radial-gradient(ellipse at center, var(--green-glow) 0%, transparent 60%),
+    var(--bg);
+  position: relative;
+}
+
+.section--cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(15, 20, 25, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 20, 25, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.final-cta__inner {
+  position: relative;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.final-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.8vw, 56px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.final-cta__sub {
+  font-size: 17px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.final-cta__legal {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* -------------------------------------------------------------
+   16. FOOTER
+   ------------------------------------------------------------- */
+.footer {
+  background: var(--bg);
+  padding: 56px 0 40px;
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+
+/* Linha verde fina no topo do footer — assinatura visual da marca */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green-bright), transparent);
+}
+
+.footer__brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.footer__disclaimer {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 20px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+  padding: 16px 20px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.footer__disclaimer strong { color: var(--text); }
+
+.footer__copy {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.footer__copy a,
+.form-card__legal a,
+.final-cta__legal a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+  transition: color var(--t-fast);
+}
+
+.footer__copy a:hover,
+.form-card__legal a:hover,
+.final-cta__legal a:hover {
+  color: var(--green-bright);
+}
+
+/* -------------------------------------------------------------
+   17. STICKY CTA MOBILE
+   Aparece após o usuário sair da hero — só no mobile
+   ------------------------------------------------------------- */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--text);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 0;
+  border-top: 3px solid var(--green);
+  transform: translateY(120%);
+  transition: transform var(--t-base);
+}
+
+.sticky-cta.is-visible { transform: translateY(0); }
+
+@media (min-width: 768px) {
+  .sticky-cta { display: none; }
+}
+
+/* No mobile, dá padding inferior no body para o sticky não tampar conteúdo */
+@media (max-width: 767px) {
+  .footer { padding-bottom: 100px; }
+}
+
+/* -------------------------------------------------------------
+   18. MODAL DE SUCESSO
+   ------------------------------------------------------------- */
+.success-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 25, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-base);
+}
+
+.success-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.success-modal__inner {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  transform: scale(0.95);
+  transition: transform var(--t-base);
+}
+
+.success-modal.is-open .success-modal__inner { transform: scale(1); }
+
+.success-modal__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: var(--green-soft);
+  color: var(--green-bright);
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 2px solid var(--green);
+}
+
+.success-modal h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.success-modal p {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.success-modal__loader {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--green-bright);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* -------------------------------------------------------------
+   SCROLL INDICATOR — chevron pulsante no fim da hero
+   ------------------------------------------------------------- */
+.hero__scroll {
+  position: relative;
+  z-index: 1;
+  display: none;                          /* só aparece no desktop, mobile já tem o sticky CTA */
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 32px auto 24px;
+  max-width: var(--container);
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--t-base);
+}
+
+.hero__scroll svg {
+  animation: scroll-bounce 1.8s ease-in-out infinite;
+  color: var(--green-bright);
+}
+
+.hero__scroll:hover { color: var(--text); }
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(6px); opacity: 1; }
+}
+
+@media (min-width: 968px) {
+  .hero__scroll { display: inline-flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll svg { animation: none; }
+}
+
+/* -------------------------------------------------------------
+   PÁGINA DE POLÍTICA DE PRIVACIDADE
+   ------------------------------------------------------------- */
+.privacy-content {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.privacy-content h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 32px 0 12px;
+}
+
+.privacy-content h2:first-of-type { margin-top: 0; }
+
+.privacy-content p { margin-bottom: 14px; }
+
+.privacy-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.privacy-content li {
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.privacy-content li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  background: var(--green-bright);
+  border-radius: 50%;
+}
+
+.privacy-content strong { color: var(--text); }
+
+.privacy-content a {
+  color: var(--green-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(38, 224, 127, 0.3);
+  text-underline-offset: 2px;
+  transition: text-decoration-color var(--t-fast);
+}
+
+.privacy-content a:hover {
+  text-decoration-color: var(--green-bright);
+}
+
+.privacy-content em {
+  background: var(--bg-card);
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-style: normal;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+
+/* -------------------------------------------------------------
+   21. FORM CARD — Cotação ao vivo + garantias visuais
+   Linha de cotação no estilo Bloomberg/Reuters: sem pílula,
+   sem dot pulsante. Dois indicadores em mono com seta direcional.
+   ------------------------------------------------------------- */
+.form-card__quote {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin: 0 0 20px;
+  padding: 0 0 16px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.quote-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.quote-cell__label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.quote-cell__value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.1;
+}
+
+.quote-cell__arrow {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.quote-cell__value--up   { color: var(--green); }
+.quote-cell__value--down { color: var(--red); }
+
+/* Separador vertical entre os dois indicadores */
+.form-card__quote-sep {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+@media (max-width: 380px) {
+  .quote-cell__value { font-size: 20px; }
+}
+
+
+/* Lista horizontal de garantias abaixo do botão CTA */
+.form-card__guarantees {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 14px;
+  padding: 0;
+}
+
+.form-card__guarantees li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.form-card__guarantees svg {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------
+   22. FAQ — Detalhes nativos com animação CSS pura
+   ------------------------------------------------------------- */
+.faq__list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0;
+  overflow: hidden;
+  transition: border-top-color var(--t-base);
+}
+
+.faq-item:last-child { border-bottom: 1px solid var(--border-strong); }
+
+.faq-item[open] { border-top-color: var(--text); }
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px 22px 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  list-style: none;
+  user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker                 { display: none; }
+
+.faq-item summary:hover { color: var(--green); }
+
+/* Ícone "+" que vira "−" quando aberto — duas linhas cruzadas em CSS puro */
+.faq-item__icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green-soft);
+  transition: background var(--t-base), transform var(--t-base);
+}
+
+.faq-item__icon::before,
+.faq-item__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  background: var(--green);
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  transition: transform var(--t-base);
+}
+
+.faq-item__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-item[open] .faq-item__icon {
+  background: var(--green);
+  transform: rotate(180deg);
+}
+
+.faq-item[open] .faq-item__icon::before,
+.faq-item[open] .faq-item__icon::after {
+  background: #FFFFFF;
+}
+
+.faq-item[open] .faq-item__icon::after {
+  /* Some a barra vertical → vira "−" */
+  transform: translate(-50%, -50%) rotate(0);
+  opacity: 0;
+}
+
+.faq-item p {
+  padding: 0 0 24px;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0;
+  animation: faq-fade-in 280ms ease;
+}
+
+.faq-item p strong { color: var(--text); }
+
+@keyframes faq-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item p { animation: none; }
+}
+
+/* -------------------------------------------------------------
+   19. ANIMAÇÕES DE ENTRADA — Reveal on scroll
+   Acionadas via IntersectionObserver no script.js
+   ------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeita preferência do sistema por menos animação */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

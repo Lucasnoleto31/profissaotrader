@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- =========================================================
+       META — SEO + Mobile-first + Performance
+       ========================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAFBFC" />
+  <meta name="description" content="Aula gratuita ao vivo com Fabricio Gonçalvez. Em 2 horas você aprende o método pra operar mini índice mesmo começando do zero. Vagas limitadas." />
+  <meta name="keywords" content="aula gratuita trader, curso mini índice, como operar mini índice, day trade iniciante, Fabricio Gonçalvez, trader profissional, escola de trader" />
+  <meta name="author" content="Fabricio Gonçalvez" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+
+  <!-- ⚠️ TROCAR pelo domínio real antes do deploy. Canonical evita
+       duplicate content; sitemap aponta pra cá; OG/Twitter usa também. -->
+  <link rel="canonical" href="https://profissaotrader.com.br/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://profissaotrader.com.br/" />
+  <link rel="alternate" hreflang="x-default" href="https://profissaotrader.com.br/" />
+
+  <!-- Segurança: limita o que browsers/extensões podem fazer.
+       Referrer-Policy = não vaza UTMs/dados sensíveis pra terceiros. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://script.google.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: https://www.facebook.com https://www.google-analytics.com;
+    connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://script.google.com https://script.googleusercontent.com https://*.facebook.com https://*.facebook.net;
+    frame-src https://chat.whatsapp.com;
+    base-uri 'self';
+    form-action 'self' https://script.google.com;
+  " />
+
+  <!-- Open Graph — compartilhamento em WhatsApp / Instagram / Facebook / LinkedIn.
+       ⚠️ og:image precisa ser PNG ou JPG. SVG NÃO funciona em parsers do
+       WhatsApp/FB. Use ferramenta tipo Canva pra exportar 1200x630
+       e salvar como og-image.jpg na raiz. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Profissão Trader" />
+  <meta property="og:title" content="Profissão Trader · Aula gratuita ao vivo com Fabricio Gonçalvez" />
+  <meta property="og:description" content="Em 2 horas você aprende o método pra operar mini índice mesmo começando do zero. Aula ao vivo, gratuita, com Fabricio Gonçalvez." />
+  <meta property="og:url" content="https://profissaotrader.com.br/" />
+  <meta property="og:image" content="https://profissaotrader.com.br/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://profissaotrader.com.br/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Profissão Trader — Aula gratuita ao vivo com Fabricio Gonçalvez" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Profissão Trader · Aula gratuita ao vivo" />
+  <meta name="twitter:description" content="Em 2 horas você aprende o método pra operar mini índice. Aula gratuita ao vivo com Fabricio Gonçalvez." />
+  <meta name="twitter:image" content="https://profissaotrader.com.br/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Profissão Trader — Aula gratuita com Fabricio Gonçalvez" />
+
+  <!-- Schema.org · Event — habilita rich result no Google com data, organizador, oferta -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Profissão Trader · Aula gratuita ao vivo com Fabricio Gonçalvez",
+    "description": "Em 2 horas você aprende o método para operar mini índice, com aplicação prática ao vivo.",
+    "startDate": "2026-05-18T19:30:00-03:00",
+    "endDate": "2026-05-18T21:30:00-03:00",
+    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "inLanguage": "pt-BR",
+    "url": "https://profissaotrader.com.br/",
+    "location": {
+      "@type": "VirtualLocation",
+      "url": "https://profissaotrader.com.br/"
+    },
+    "image": ["https://profissaotrader.com.br/og-image.jpg"],
+    "organizer": {
+      "@type": "Organization",
+      "name": "FGZ Treinamentos",
+      "url": "https://profissaotrader.com.br/"
+    },
+    "performer": {
+      "@type": "Person",
+      "name": "Fabricio Gonçalvez",
+      "jobTitle": "Trader profissional"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL",
+      "availability": "https://schema.org/InStock",
+      "url": "https://profissaotrader.com.br/",
+      "validFrom": "2026-04-27T00:00:00-03:00"
+    }
+  }
+  </script>
+
+  <!-- Schema.org · WebSite — habilita "sitelinks" no Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Profissão Trader",
+    "alternateName": "Profissão Trader · Fabricio Gonçalvez",
+    "url": "https://profissaotrader.com.br/",
+    "inLanguage": "pt-BR",
+    "publisher": {
+      "@type": "Organization",
+      "name": "FGZ Treinamentos LTDA"
+    }
+  }
+  </script>
+
+  <!-- Schema.org · Person (Fabricio) — autoridade do mentor -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Fabricio Gonçalvez",
+    "jobTitle": "Trader profissional",
+    "description": "Trader que opera mini índice desde 2005 e mentor da Profissão Trader.",
+    "image": "https://profissaotrader.com.br/fabricio.jpeg",
+    "url": "https://profissaotrader.com.br/",
+    "knowsAbout": ["Mini índice", "Day trade", "Análise técnica", "Mercado financeiro brasileiro"],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "FGZ Treinamentos LTDA"
+    }
+  }
+  </script>
+
+  <!-- Schema.org · Organization — empresa por trás do treinamento -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "FGZ Treinamentos LTDA",
+    "alternateName": "Profissão Trader",
+    "url": "https://profissaotrader.com.br/",
+    "logo": "https://profissaotrader.com.br/favicon.svg",
+    "taxID": "32.427.267/0001-56",
+    "founder": {
+      "@type": "Person",
+      "name": "Fabricio Gonçalvez"
+    }
+  }
+  </script>
+
+  <!-- Schema.org · FAQPage — gera "snippets de FAQ" diretos no resultado do Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Preciso já operar pra participar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. A aula foi pensada pra que iniciantes saiam com um método aplicável já no próximo pregão. Quem já opera também aproveita — vai destravar pontos que estavam fazendo perder dinheiro."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto tempo dura a aula?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2 horas no total: 1h30 de método + aplicação prática no mini índice ao vivo, e 30 minutos finais pra responder perguntas no chat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "É realmente gratuito? Tem pegadinha?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É 100% gratuito. Você não paga nada, não precisa de cartão, e não tem upsell escondido durante a aula. No fim, quem quiser se aprofundar conhece os caminhos pra fazer isso — mas a aula em si é completa por si só."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona com qualquer corretora?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. O método é independente da plataforma. A demonstração é feita em uma corretora popular ao vivo, mas a leitura de gráfico ensinada se aplica a qualquer corretora que tenha mini índice."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "E se eu não conseguir assistir ao vivo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A aula é ao vivo e o melhor é assistir de verdade pra fazer as perguntas. Quem se inscreve recebe o link da gravação por 48h depois — só pra revisar pontos específicos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quem é o Fabricio Gonçalvez?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Trader que opera mini índice desde 2005 e já formou mais de 1.500 alunos. O foco dele é simplificar o que o mercado financeiro faz parecer complicado — sem 30 indicadores, sem promessa vazia."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <title>Aula gratuita ao vivo de Mini Índice — Profissão Trader · Fabricio Gonçalvez</title>
+
+  <!-- Favicon — SVG escalável (browser moderno) + apple-touch-icon (iOS home screen) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.svg" />
+  <link rel="mask-icon" href="favicon.svg" color="#00C853" />
+
+  <!-- Preconnect para fontes (ganho de performance no first paint) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- =========================================================
+       TRACKING — Placeholders prontos para Pixel + GA
+       Substitua os IDs e descomente quando ativar campanhas.
+       ========================================================= -->
+
+  <!-- Tracking (GA4 + Meta Pixel)
+       Para ativar: troque os valores abaixo pelos seus IDs reais.
+       Enquanto estiverem como placeholder, nenhum script é carregado. -->
+  <script>
+    window.TRACKING = {
+      GA_ID:    'G-XXXXXXXXXX',     // analytics.google.com → Admin → Streams de dados
+      PIXEL_ID: '000000000000000',  // business.facebook.com → Gerenciador de Eventos
+    };
+
+    // Google Analytics 4 — só inicializa se o ID estiver preenchido.
+    if (TRACKING.GA_ID && TRACKING.GA_ID !== 'G-XXXXXXXXXX') {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TRACKING.GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', TRACKING.GA_ID);
+    }
+
+    // Meta (Facebook) Pixel — só inicializa se o ID estiver preenchido.
+    if (TRACKING.PIXEL_ID && TRACKING.PIXEL_ID !== '000000000000000') {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', TRACKING.PIXEL_ID);
+      fbq('track', 'PageView');
+    }
+  </script>
+</head>
+<body id="top">
+
+  <!-- =========================================================
+       1. HERO — Acima da dobra
+       Headline + Subheadline + Formulário visível + CTA
+       Variações de headline para A/B test no script.js
+       ========================================================= -->
+  <header class="hero">
+    <!-- Padrão de candles em SVG no fundo (decorativo, sem peso) -->
+    <div class="hero__bg" aria-hidden="true"></div>
+
+
+    <nav class="nav">
+      <a href="#top" class="brand" data-scroll-top aria-label="Profissão Trader">
+        <!-- Logomark — candle estilizado em SVG -->
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg-grad" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#26E07F"/>
+              <stop offset="1" stop-color="#00C853"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="10" fill="url(#bg-grad)"/>
+          <line x1="20" y1="6" x2="20" y2="11" stroke="#001A0A" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="14" y="11" width="12" height="18" rx="2" fill="#001A0A"/>
+          <line x1="20" y1="29" x2="20" y2="34" stroke="#001A0A" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__wordmark">
+          <span class="brand__name"><strong>Profissão</strong> Trader</span>
+          <span class="brand__tagline">Operar é método.</span>
+        </span>
+      </a>
+      <div class="nav__right">
+        <!-- Mini-countdown — ticker discreto, sempre visível -->
+        <a href="#urgencia" class="nav__countdown" id="nav-countdown" aria-label="Tempo restante para a aula">
+          <span class="nav__countdown-label">Próxima aula em</span>
+          <span class="nav__countdown-value" id="nav-cd-value">--d --h --m</span>
+          <span class="nav__countdown-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Ticker decorativo — reforça identidade visual de plataforma -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Aula ao vivo <em class="up">▲</em></span>
+        <span>2 horas</span>
+        <span>Mini índice</span>
+        <span>Método simples</span>
+        <span>Aplicação prática <em class="up">▲</em></span>
+        <span>Gratuito</span>
+        <span>Vagas limitadas <em class="down">▼</em></span>
+        <span>Com Fabricio Gonçalvez</span>
+        <!-- Duplicado para loop contínuo sem cortes -->
+        <span>Aula ao vivo <em class="up">▲</em></span>
+        <span>2 horas</span>
+        <span>Mini índice</span>
+        <span>Método simples</span>
+        <span>Aplicação prática <em class="up">▲</em></span>
+        <span>Gratuito</span>
+        <span>Vagas limitadas <em class="down">▼</em></span>
+        <span>Com Fabricio Gonçalvez</span>
+      </div>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__content">
+        <!-- Headline principal — substituível via JS para teste A/B -->
+        <h1 class="hero__headline" id="hero-headline">
+          Aprenda em <span class="highlight">2 horas</span> o que a maioria leva <span class="strike">dias</span> pra entender no mercado
+        </h1>
+
+        <p class="hero__subheadline" id="hero-subheadline">
+          Aula ao vivo e gratuita com <strong>Fabricio Gonçalvez</strong>. Você acompanha o método sendo aplicado no mini índice em tempo real.
+        </p>
+
+        <ul class="hero__bullets">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Aula ao vivo, sem enrolação</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Método simples, direto ao ponto</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Você vê o método rodando na hora</li>
+        </ul>
+      </div>
+
+      <!-- =========================================================
+           FORMULÁRIO PRINCIPAL — Acima da dobra
+           Apenas 2 campos: Nome + WhatsApp
+           Submit → grava lead → redireciona para wa.me com mensagem
+           ========================================================= -->
+      <aside class="hero__form-card">
+        <!-- Cotação ao vivo — painel de mercado com sinalizadores qualitativos.
+             TODO: substituir os textos por números reais quando tiver origem
+             auditável (lead count da planilha + capacidade da sala). -->
+        <dl class="form-card__quote" aria-label="Status da turma">
+          <div class="quote-cell">
+            <dt class="quote-cell__label">Inscrições</dt>
+            <dd class="quote-cell__value quote-cell__value--up">
+              <span class="quote-cell__arrow" aria-hidden="true">▲</span>Abertas
+            </dd>
+          </div>
+          <span class="form-card__quote-sep" aria-hidden="true"></span>
+          <div class="quote-cell">
+            <dt class="quote-cell__label">Capacidade</dt>
+            <dd class="quote-cell__value quote-cell__value--down">
+              <span class="quote-cell__arrow" aria-hidden="true">▼</span>Limitada
+            </dd>
+          </div>
+        </dl>
+
+        <div class="form-card__header">
+          <h2 class="form-card__title">Pegue sua vaga gratuita</h2>
+          <p class="form-card__sub">Preenche aqui e o link da aula vai pro seu WhatsApp.</p>
+        </div>
+
+        <form class="lead-form" data-form="hero" novalidate>
+          <!-- Honeypot anti-bot: humano não vê, bot preenche e o submit é rejeitado -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true" />
+          <label class="field">
+            <span class="field__label">Seu nome</span>
+            <input
+              type="text"
+              name="name"
+              placeholder="Como podemos te chamar?"
+              autocomplete="given-name"
+              required
+              minlength="2"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Seu WhatsApp</span>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="(11) 99999-9999"
+              autocomplete="tel-national"
+              inputmode="numeric"
+              required
+              data-mask="phone"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Seu CPF</span>
+            <input
+              type="text"
+              name="cpf"
+              placeholder="000.000.000-00"
+              autocomplete="off"
+              inputmode="numeric"
+              maxlength="14"
+              required
+              data-mask="cpf"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Você já opera?</span>
+            <select name="trades" required>
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="sim">Sim, já opero</option>
+              <option value="comecando">Estou começando agora</option>
+              <option value="ja_operei">Já operei e parei</option>
+              <option value="nao">Ainda não opero</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Qual sua corretora?</span>
+            <select name="broker" required>
+              <option value="" disabled selected>Selecione sua corretora</option>
+              <option value="genial">Genial</option>
+              <option value="xp">XP</option>
+              <option value="btg">BTG</option>
+              <option value="toro">Toro</option>
+              <option value="outra">Outra</option>
+            </select>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--lg">
+            Quero participar gratuitamente
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <ul class="form-card__guarantees">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              100% gratuito
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Sem cartão de crédito
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Seu contato fica seguro
+            </li>
+          </ul>
+
+          <p class="form-card__legal">
+            Ao se inscrever você concorda com a <a href="politica-privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.
+          </p>
+        </form>
+      </aside>
+    </div>
+
+    <!-- Indicador de scroll — chevron sutil pulsante no fim da hero -->
+    <a href="#problem" class="hero__scroll" aria-label="Rolar para conteúdo">
+      <span>Veja como funciona</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </a>
+  </header>
+
+  <!-- =========================================================
+       2. SEÇÃO DE DOR — Conexão com o público
+       Espelha as dores que o lead já viveu para criar empatia
+       ========================================================= -->
+  <section class="section section--dark pain" id="problem">
+    <div class="container">
+      <header class="section__header">
+        <span class="eyebrow eyebrow--red">Você se identifica com alguma dessas?</span>
+        <h2 class="section__title">A frustração de operar <span class="text-red">no escuro</span></h2>
+      </header>
+
+      <div class="pain__grid">
+        <div class="pain-card">
+          <div class="pain-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+          </div>
+          <h3>Já tomou prejuízo no mercado</h3>
+          <p>Entrou achando que ia ganhar fácil. O mercado virou contra você. Aí desistiu, voltou e perdeu de novo.</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Não sabe a hora de entrar ou sair</h3>
+          <p>Você abre o gráfico, vê um monte de indicador, e mesmo assim não bate o martelo.</p>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+          <h3>Falta um método claro</h3>
+          <p>Vídeo no YouTube, grupo no Telegram, curso caro... e nada disso vira uma estratégia que dá resultado.</p>
+        </div>
+      </div>
+
+      <p class="pain__bridge">
+        O problema não é você. É não ter um método simples, ensinado por quem opera todo dia.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SOLUÇÃO — Apresentação da oferta
+       O contraste com a dor torna a solução evidente
+       ========================================================= -->
+  <section class="section section--darker solution">
+    <div class="container">
+      <header class="section__header">
+        <span class="eyebrow">A solução</span>
+        <h2 class="section__title">Uma aula ao vivo, <span class="text-green">prática</span> e direta ao ponto</h2>
+        <p class="section__sub">Em 2 horas você sai com um método pronto pra aplicar. Sem teoria infinita, sem promessa vazia.</p>
+      </header>
+
+      <div class="solution__grid">
+        <div class="solution-card">
+          <div class="solution-card__num">01</div>
+          <h3>Aula ao vivo</h3>
+          <p>Você acompanha em tempo real, manda suas dúvidas no chat e vê o método rodando na hora.</p>
+        </div>
+
+        <div class="solution-card">
+          <div class="solution-card__num">02</div>
+          <h3>Método simples</h3>
+          <p>Sem 30 indicadores na tela. Só a leitura essencial que separa quem ganha de quem perde.</p>
+        </div>
+
+        <div class="solution-card">
+          <div class="solution-card__num">03</div>
+          <h3>Aplicação prática</h3>
+          <p>Demonstração ao vivo no mini índice. Você vê com candles de verdade como se executa uma operação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. BENEFÍCIOS — O que o lead leva da aula
+       ========================================================= -->
+  <section class="section section--dark benefits">
+    <div class="container">
+      <header class="section__header">
+        <span class="eyebrow">O que você vai aprender</span>
+        <h2 class="section__title">Em 2 horas você sai sabendo</h2>
+      </header>
+
+      <div class="benefits__grid">
+        <div class="benefit">
+          <div class="benefit__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg></div>
+          <h3>Como funciona o mini índice</h3>
+          <p>O ativo mais operado por iniciantes, explicado sem complicação técnica.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Achar bons pontos de entrada</h3>
+          <p>Você aprende a ler o gráfico e perceber quando o cenário tá do seu lado.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h3>Ter um método objetivo</h3>
+          <p>Uma rotina clara pra abrir o gráfico, decidir e operar. Sem improviso, sem achismo.</p>
+        </div>
+
+        <div class="benefit">
+          <div class="benefit__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <h3>Aplicar no próximo pregão</h3>
+          <p>Mesmo se você é iniciante, sai com algo prático pra testar já no dia seguinte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. AUTORIDADE — Quem é Fabricio Gonçalvez
+       Foto + bio + espaço para métricas/números reais
+       ========================================================= -->
+  <section class="section section--darker authority">
+    <div class="container">
+      <div class="authority__grid">
+        <figure class="authority__photo">
+          <div class="authority__photo-frame">
+            <!-- Quando você gerar fabricio-600/900/1200.webp/.jpg
+                 (instruções no README → "Otimizar foto do Fabricio"),
+                 troque este <img> por:
+                 <picture>
+                   <source type="image/webp" srcset="fabricio-600.webp 600w, fabricio-900.webp 900w, fabricio-1200.webp 1200w" sizes="(min-width: 968px) 480px, 100vw">
+                   <source type="image/jpeg" srcset="fabricio-600.jpg 600w, fabricio-900.jpg 900w, fabricio-1200.jpg 1200w" sizes="(min-width: 968px) 480px, 100vw">
+                   <img src="fabricio.jpeg" ... />
+                 </picture>
+            -->
+            <img src="fabricio.jpeg"
+                 alt="Fabricio Gonçalvez, trader e mentor do Profissão Trader"
+                 loading="lazy"
+                 decoding="async"
+                 width="900"
+                 height="1125" />
+          </div>
+          <figcaption class="authority__caption">
+            <span class="caption__rule" aria-hidden="true"></span>
+            <span class="caption__name">Fabricio Gonçalvez</span>
+            <span class="caption__role">Trader · mini índice · desde 2005</span>
+          </figcaption>
+        </figure>
+
+        <div class="authority__content">
+          <span class="eyebrow">Sobre o mentor</span>
+          <h2 class="section__title section__title--left">
+            Fabricio <span class="text-green">Gonçalvez</span>
+          </h2>
+          <p class="authority__lead">
+            Trader que opera todo dia e já formou centenas de alunos. Pega o que o mercado faz parecer complicado e <strong>mostra do jeito simples</strong>.
+          </p>
+
+          <ul class="authority__bullets">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Anos de operação real no mini índice
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Centenas de alunos formados
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Método pensado pra quem nunca operou
+            </li>
+          </ul>
+
+          <!-- Métricas — TROCAR pelos números reais antes de subir tráfego.
+               Risco CVM/credibilidade se forem inflados.
+               • metric__num: o que aparece pro usuário (já formatado)
+               • data-count: número final do count-up (sem pontuação)
+                 — remova o atributo se não quiser animação. -->
+          <div class="authority__metrics">
+            <div class="metric">
+              <span class="metric__num">—</span>
+              <span class="metric__label">Alunos formados</span>
+            </div>
+            <div class="metric">
+              <span class="metric__num">—</span>
+              <span class="metric__label">Anos de mercado</span>
+            </div>
+            <div class="metric">
+              <span class="metric__num">—</span>
+              <span class="metric__label">Avaliação média</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. PROVA SOCIAL — Depoimentos / resultados (placeholders)
+       Substituir os textos e nomes por depoimentos reais
+       ========================================================= -->
+  <section class="section section--dark social-proof">
+    <div class="container">
+      <header class="section__header">
+        <span class="eyebrow">Quem já participou</span>
+        <h2 class="section__title">O que os alunos estão falando</h2>
+      </header>
+
+      <!-- Depoimentos — TROCAR pelos textos e nomes reais antes de subir tráfego.
+           Idealmente: print/foto autorizada do aluno + cidade real. -->
+      <div class="testimonials">
+        <article class="testimonial">
+          <div class="testimonial__stars" aria-label="5 estrelas">★★★★★</div>
+          <p>"Numa aula só, entendi mais do que em meses tentando sozinho no YouTube. Saí com um método que faz sentido pra mim."</p>
+          <footer class="testimonial__author">
+            <div class="avatar">RA</div>
+            <div>
+              <strong>Rafael A.</strong>
+              <span>Aluno · São Paulo, SP</span>
+            </div>
+          </footer>
+        </article>
+
+        <article class="testimonial">
+          <div class="testimonial__stars" aria-label="5 estrelas">★★★★★</div>
+          <p>"Tinha desistido depois de tomar um prejuízo grande. O Fabricio me mostrou exatamente onde eu errava. Hoje opero com critério."</p>
+          <footer class="testimonial__author">
+            <div class="avatar">MC</div>
+            <div>
+              <strong>Marcos C.</strong>
+              <span>Aluno · Curitiba, PR</span>
+            </div>
+          </footer>
+        </article>
+
+        <article class="testimonial">
+          <div class="testimonial__stars" aria-label="5 estrelas">★★★★★</div>
+          <p>"Esperava mais um curso enrolado. Foi o oposto: direto, prático, e já dava pra aplicar no dia seguinte."</p>
+          <footer class="testimonial__author">
+            <div class="avatar">JP</div>
+            <div>
+              <strong>João P.</strong>
+              <span>Aluno · Belo Horizonte, MG</span>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Faixa de números — TROCAR pelos valores reais antes de subir tráfego.
+           Manter consistente com a seção de Autoridade (mesmas métricas). -->
+      <div class="proof-strip">
+        <div class="proof-strip__item">
+          <span class="proof-strip__num">—</span>
+          <span class="proof-strip__label">alunos formados</span>
+        </div>
+        <div class="proof-strip__item">
+          <span class="proof-strip__num">—</span>
+          <span class="proof-strip__label">avaliação dos alunos</span>
+        </div>
+        <div class="proof-strip__item">
+          <span class="proof-strip__num">100%</span>
+          <span class="proof-strip__label">ao vivo e prático</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6.5 FAQ — Mata objeções antes da decisão
+       Markup nativo <details>/<summary> = zero JS, acessível.
+       ========================================================= -->
+  <section class="section section--darker faq" id="faq">
+    <div class="container">
+      <header class="section__header">
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2 class="section__title">Tudo que você quer saber<br /><span class="text-green">antes de entrar</span></h2>
+      </header>
+
+      <div class="faq__list">
+        <details class="faq-item">
+          <summary>
+            <span>Preciso já operar pra participar?</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Não. A aula foi pensada pra que <strong>iniciantes saiam com um método aplicável já no próximo pregão</strong>. Quem já opera também aproveita — vai destravar pontos que estavam fazendo perder dinheiro.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Quanto tempo dura a aula?</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <p>2 horas no total: 1h30 de método + aplicação prática no mini índice ao vivo, e 30 minutos finais pra responder perguntas no chat.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>É realmente gratuito? Tem pegadinha?</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <p>É 100% gratuito. Você não paga nada, não precisa de cartão, e não tem upsell escondido durante a aula. No fim, quem quiser se aprofundar conhece os caminhos pra fazer isso — mas a aula em si é completa por si só.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Funciona com qualquer corretora?</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Sim. O método é independente da plataforma. A demonstração é feita em uma corretora popular (você verá ao vivo), mas a leitura de gráfico ensinada se aplica a qualquer corretora que tenha mini índice.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>E se eu não conseguir assistir ao vivo?</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <p>A aula é ao vivo e o melhor é assistir de verdade pra fazer as perguntas. Quem se inscreve recebe o link da gravação por 48h depois — só pra revisar pontos específicos. Não conte com isso pra "assistir depois": a maioria que faz isso não termina.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Quem é o Fabricio Gonçalvez?</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <p>Trader que opera mini índice desde 2005 e já formou mais de 1.500 alunos. O foco dele é simplificar o que o mercado financeiro faz parecer complicado — sem 30 indicadores, sem promessa vazia.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. URGÊNCIA — Vagas limitadas + countdown ao vivo
+       Data/hora configuráveis em script.js
+       ========================================================= -->
+  <section class="section section--darker urgency" id="urgencia">
+    <div class="container">
+      <header class="section__header">
+        <span class="eyebrow eyebrow--red">
+          <span class="dot-live"></span>
+          Vagas limitadas
+        </span>
+        <h2 class="section__title">A próxima aula começa em</h2>
+      </header>
+
+      <!-- Countdown estilo flip-clock — cada dígito é uma slot com 2 faces.
+           script.js troca o face do current pelo next e CSS anima a virada. -->
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="countdown__cell">
+          <span class="countdown__num" id="cd-days" data-flip>00</span>
+          <span class="countdown__label">dias</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__cell">
+          <span class="countdown__num" id="cd-hours" data-flip>00</span>
+          <span class="countdown__label">horas</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__cell">
+          <span class="countdown__num" id="cd-mins" data-flip>00</span>
+          <span class="countdown__label">min</span>
+        </div>
+        <div class="countdown__sep">:</div>
+        <div class="countdown__cell">
+          <span class="countdown__num" id="cd-secs" data-flip>00</span>
+          <span class="countdown__label">seg</span>
+        </div>
+      </div>
+
+      <p class="urgency__date" id="event-date">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <!-- Substituível por JS conforme a data do próximo evento -->
+        Data e horário a confirmar
+      </p>
+
+      <p class="urgency__warn">
+        Sala com capacidade limitada. Só entra quem se inscreve antes do evento começar.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. CTA FINAL — Repetição do formulário
+       Conversão de quem rolou até o fim da página
+       ========================================================= -->
+  <section class="section section--cta final-cta" id="cta-final">
+    <div class="container">
+      <div class="final-cta__inner">
+        <span class="eyebrow">Última chamada</span>
+        <h2 class="final-cta__title">
+          Pega sua vaga <span class="text-green">gratuita</span> agora
+        </h2>
+        <p class="final-cta__sub">
+          Preenche os dados e o link da aula vai direto pro seu WhatsApp.
+        </p>
+
+        <form class="lead-form lead-form--grid" data-form="final" novalidate>
+          <!-- Honeypot anti-bot -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true" />
+          <label class="field">
+            <span class="sr-only">Seu nome</span>
+            <input type="text" name="name" placeholder="Seu nome" autocomplete="given-name" required minlength="2" />
+          </label>
+          <label class="field">
+            <span class="sr-only">Seu WhatsApp</span>
+            <input type="tel" name="phone" placeholder="(11) 99999-9999" autocomplete="tel-national" inputmode="numeric" required data-mask="phone" />
+          </label>
+          <label class="field">
+            <span class="sr-only">Seu CPF</span>
+            <input type="text" name="cpf" placeholder="CPF (000.000.000-00)" autocomplete="off" inputmode="numeric" maxlength="14" required data-mask="cpf" />
+          </label>
+          <label class="field">
+            <span class="sr-only">Você já opera?</span>
+            <select name="trades" required>
+              <option value="" disabled selected>Você já opera?</option>
+              <option value="sim">Sim, já opero</option>
+              <option value="comecando">Estou começando agora</option>
+              <option value="ja_operei">Já operei e parei</option>
+              <option value="nao">Ainda não opero</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="sr-only">Qual sua corretora?</span>
+            <select name="broker" required>
+              <option value="" disabled selected>Qual sua corretora?</option>
+              <option value="genial">Genial</option>
+              <option value="xp">XP</option>
+              <option value="btg">BTG</option>
+              <option value="toro">Toro</option>
+              <option value="outra">Outra</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary btn--lg lead-form__submit">
+            Quero minha vaga
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <p class="final-cta__legal">
+          100% gratuito · Sem cartão de crédito · Vagas limitadas<br />
+          <small>Ao se inscrever você concorda com a <a href="politica-privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</small>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER — Disclaimer + créditos
+       Aviso obrigatório para conteúdo de mercado financeiro (CVM)
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__brand">
+        <a href="#" class="brand brand--lg" aria-label="Profissão Trader">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-grad-foot" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#26E07F"/>
+                <stop offset="1" stop-color="#00C853"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="10" fill="url(#bg-grad-foot)"/>
+            <line x1="20" y1="6" x2="20" y2="11" stroke="#001A0A" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="14" y="11" width="12" height="18" rx="2" fill="#001A0A"/>
+            <line x1="20" y1="29" x2="20" y2="34" stroke="#001A0A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="brand__wordmark">
+            <span class="brand__name"><strong>Profissão</strong> Trader</span>
+            <span class="brand__tagline">Operar é método.</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="footer__disclaimer">
+        <strong>Aviso de risco:</strong> operações no mercado financeiro envolvem riscos. Resultados passados não garantem resultados futuros.
+        Este conteúdo é educacional e não constitui recomendação de investimento.
+      </p>
+      <p class="footer__copy">
+        © <span id="year"></span> <strong>FGZ Treinamentos LTDA</strong> · CNPJ 32.427.267/0001-56<br />
+        Todos os direitos reservados ·
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       STICKY CTA MOBILE — Sempre visível na parte inferior
+       Aparece após o usuário sair da hero
+       ========================================================= -->
+  <a href="#cta-final" class="sticky-cta" id="sticky-cta">
+    Quero minha vaga gratuita
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+
+  <!-- =========================================================
+       MODAL DE SUCESSO — Mostrado após envio do form
+       O JS redireciona para wa.me logo em seguida
+       ========================================================= -->
+  <div class="success-modal" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-hidden="true">
+    <div class="success-modal__inner" tabindex="-1">
+      <div class="success-modal__icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 id="success-title">Inscrição confirmada!</h3>
+      <p>Te levando pro grupo oficial no WhatsApp. É lá que vai cair o link da aula.</p>
+      <div class="success-modal__loader"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
