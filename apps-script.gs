@@ -20,6 +20,7 @@ const HEADERS = [
   'WhatsApp (só dígitos)',
   'CPF',
   'CPF (só dígitos)',
+  'Email',
   'Já opera?',
   'Corretora',
   'Origem',           // hero | final
@@ -59,6 +60,7 @@ function doPost(e) {
     if (phoneDigits.length < 10 || phoneDigits.length > 13) return jsonResponse_({ ok: false, error: 'phone' });
     if (!isValidCPF_(cpfDigits))                    return jsonResponse_({ ok: false, error: 'cpf' });
     const cpfFormatted = formatCPF_(cpfDigits);
+    const email = String(data.email || '').trim().toLowerCase();
 
     // Origem precisa ser hero ou final. URL precisa ser do nosso domínio
     // (pula em testes locais — file:// ou localhost).
@@ -112,6 +114,7 @@ function doPost(e) {
       phoneDigits,
       cpfFormatted,
       cpfDigits,
+      email,
       labelTrades_(trades),
       labelBroker_(broker),
       source,

@@ -17,6 +17,11 @@ desktop.ini
 # Variáveis de ambiente (futuras)
 .env
 .env.local
+.env.*.local
+
+# Node / Vercel
+node_modules/
+.vercel/
 
 # Material interno fora do escopo da landing
 squads/

@@ -31,8 +31,12 @@
     // Data e horário do próximo evento ao vivo (ISO 8601)
     EVENT_DATE: '2026-05-18T19:30:00-03:00',
 
-    // Endpoint do Google Apps Script (Web App) que grava o lead na planilha
-    // e envia ao Salesforce Marketing Cloud (Data Extension).
+    // Endpoint serverless da Vercel — recebe o lead e envia à Data Extension
+    // do Salesforce Marketing Cloud. Server-side; segredos ficam em env vars.
+    LEAD_API: '/api/lead',
+
+    // (Opcional) Endpoint do Apps Script — backup no Google Sheets.
+    // Disparado em paralelo (fire-and-forget). Esvaziar pra desativar.
     LEAD_WEBHOOK: 'https://script.google.com/macros/s/AKfycbziVFGcq9rYUqVE3KrunkMszljNuApGit2KH4UXwXe15QZnQYrGGQlGwqCep_obqkSF/exec',
 
     // Variações de headline para teste A/B
@@ -207,11 +211,15 @@
       name:   { required: 'Diz como podemos te chamar', short: 'Nome muito curto' },
       phone:  { required: 'Coloca seu WhatsApp', short: 'Número incompleto' },
       cpf:    { required: 'Coloca seu CPF', short: 'CPF incompleto', invalid: 'CPF inválido' },
+      email:  { required: 'Coloca seu e-mail', invalid: 'E-mail inválido' },
       trades: { required: 'Selecione uma opção' },
       broker: { required: 'Selecione sua corretora' },
     };
     return (map[field.name] && map[field.name][type]) || 'Campo inválido';
   }
+
+  // RFC 5322 simplificada — pega 99% dos casos reais sem complicar
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // Mostra/esconde a mensagem de erro inline abaixo do campo
   function showError(field, message) {
@@ -267,6 +275,11 @@
           if (!firstInvalid) firstInvalid = field;
         }
       }
+      if (field.name === 'email' && !EMAIL_RE.test(value)) {
+        showError(field, errorMessage(field, 'invalid'));
+        valid = false;
+        if (!firstInvalid) firstInvalid = field;
+      }
       if (field.name === 'name' && value.length < 2) {
         showError(field, errorMessage(field, 'short'));
         valid = false;
@@ -311,31 +324,79 @@
     return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encoded}`;
   }
 
-  async function persistLead(payload) {
-    if (!CONFIG.LEAD_WEBHOOK) {
-      console.warn('[lead] LEAD_WEBHOOK vazio — lead NÃO foi enviado.');
-      return;
+  // Destino primário: serverless da Vercel → SFMC Data Extension.
+  // Bloqueia o redirect: só consideramos "lead salvo" se a API confirmar.
+  async function postLeadToApi({ name, cpfDigits, phoneDigits, email }) {
+    const res = await fetch(CONFIG.LEAD_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        cpf: cpfDigits,
+        phone: phoneDigits,
+        email,
+      }),
+    });
+    let json = {};
+    try { json = await res.json(); } catch (_) {}
+    if (!res.ok || !json.ok) {
+      const err = new Error('lead_api_failed');
+      err.status = res.status;
+      err.code = json.error || ('http_' + res.status);
+      throw err;
     }
-    console.log('[lead] enviando para', CONFIG.LEAD_WEBHOOK);
-    try {
-      // FormData = "simple request" do CORS — Apps Script lê via e.parameter.
-      // Esta abordagem é a mais robusta com Apps Script: sem preflight, sem
-      // problemas de redirect, sem necessidade de configurar CORS.
-      const fd = new FormData();
-      Object.entries(payload).forEach(([k, v]) => {
-        if (v !== null && v !== undefined) fd.append(k, String(v));
-      });
-      const res = await fetch(CONFIG.LEAD_WEBHOOK, {
-        method: 'POST',
-        body: fd,
-        redirect: 'follow',
-      });
-      const text = await res.text().catch(() => '');
-      console.log('[lead] resposta', res.status, text);
-      if (!res.ok) console.error('[lead] webhook retornou HTTP', res.status);
-    } catch (err) {
-      console.error('[lead] falha de rede ao enviar webhook:', err);
+    return json;
+  }
+
+  // Backup secundário: Apps Script → Google Sheets.
+  // Fire-and-forget — não atrasa a UX e não bloqueia se falhar.
+  function persistLeadToSheets(payload) {
+    if (!CONFIG.LEAD_WEBHOOK) return Promise.resolve();
+    const fd = new FormData();
+    Object.entries(payload).forEach(([k, v]) => {
+      if (v !== null && v !== undefined) fd.append(k, String(v));
+    });
+    return fetch(CONFIG.LEAD_WEBHOOK, {
+      method: 'POST',
+      body: fd,
+      redirect: 'follow',
+      keepalive: true,
+    }).catch((err) => console.warn('[sheets] backup falhou:', err && err.message));
+  }
+
+  // Mensagem humana pra erro vindo da API. Códigos espelham o /api/lead.js.
+  function serverErrorMessage(err) {
+    const code = (err && err.code) || '';
+    if (code === 'name')      return 'Nome inválido. Confere e tenta de novo.';
+    if (code === 'cpf')       return 'CPF inválido. Confere e tenta de novo.';
+    if (code === 'phone')     return 'Número de WhatsApp inválido.';
+    if (code === 'email')     return 'E-mail inválido. Confere e tenta de novo.';
+    if (code === 'sfmc_auth' || code === 'sfmc_de' || code === 'sfmc_send') {
+      return 'Não conseguimos registrar agora. Tenta de novo em alguns segundos.';
     }
+    return 'Ops, algo deu errado. Tenta de novo em instantes.';
+  }
+
+  function showFormServerError(form, message) {
+    let box = form.querySelector('.form__server-error');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'form__server-error';
+      box.setAttribute('role', 'alert');
+      // Estilo inline pra não exigir mudança no styles.css
+      box.style.cssText = 'margin:8px 0 0;padding:10px 12px;border-radius:8px;'
+        + 'background:rgba(255,82,82,0.12);color:#ff5252;'
+        + 'border:1px solid rgba(255,82,82,0.4);font-size:0.9em;';
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) form.insertBefore(box, submitBtn);
+      else form.appendChild(box);
+    }
+    box.textContent = message;
+  }
+
+  function clearFormServerError(form) {
+    const box = form.querySelector('.form__server-error');
+    if (box) box.remove();
   }
 
   function showSuccessModal() {
@@ -360,6 +421,7 @@
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        clearFormServerError(form);
 
         // Honeypot — bot preencheu o campo invisível? descarta silenciosamente.
         const honeypot = form.querySelector('.honeypot');
@@ -377,6 +439,7 @@
         const cpfRaw = (formData.get('cpf') || '').toString().trim();
         const cpfDigits = cpfRaw.replace(/\D/g, '');
         const cpf = maskCPF(cpfDigits);
+        const email = (formData.get('email') || '').toString().trim().toLowerCase();
         const trades = (formData.get('trades') || '').toString();
         const broker = (formData.get('broker') || '').toString();
 
@@ -386,6 +449,7 @@
           phoneDigits,
           cpf,                                             // 000.000.000-00
           cpfDigits,                                       // 11 dígitos
+          email,
           trades,                                          // sim | comecando | ja_operei | nao
           tradesLabel: TRADES_LABEL[trades] || trades,
           broker,                                          // xp | rico | clear | ...
@@ -398,10 +462,6 @@
           submittedAt: new Date().toISOString(),
         };
 
-        // Tracking — eventos padrão de conversão
-        trackEvent('Lead', { source: payload.source });
-        trackEvent('CompleteRegistration', { source: payload.source });
-
         // Estado de loading: desabilita o botão e mostra spinner inline
         const btn = form.querySelector('button[type="submit"]');
         if (btn) {
@@ -409,19 +469,33 @@
           btn.classList.add('is-loading');
         }
 
-        // Mostra confirmação visual
+        // Envio primário → /api/lead → SFMC Data Extension.
+        // Aguarda confirmação antes de declarar sucesso.
+        try {
+          await postLeadToApi({ name, cpfDigits, phoneDigits, email });
+        } catch (err) {
+          console.error('[lead] api falhou:', err && (err.code || err.message));
+          showFormServerError(form, serverErrorMessage(err));
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('is-loading');
+          }
+          trackEvent('LeadError', { source: payload.source, code: err && err.code });
+          return; // não mostra modal, não limpa form, não redireciona
+        }
+
+        // Tracking de conversão (só dispara em sucesso real)
+        trackEvent('Lead', { source: payload.source });
+        trackEvent('CompleteRegistration', { source: payload.source });
+
+        // Backup paralelo no Google Sheets (não bloqueia)
+        persistLeadToSheets(payload);
+
+        // Sucesso visual — modal cobre o form, depois redireciona pro WhatsApp
         showSuccessModal();
+        try { form.reset(); } catch (_) {}
 
-        // Tenta gravar o lead antes de redirecionar (com timeout de segurança).
-        // Se o webhook demorar muito, redireciona mesmo assim — conversão > tracking.
-        const persistPromise = persistLead(payload);
-        const minDisplayTime = new Promise((r) => setTimeout(r, 1200));
-        const safetyTimeout = new Promise((r) => setTimeout(r, 2500));
-        await Promise.race([
-          Promise.all([persistPromise, minDisplayTime]),
-          safetyTimeout,
-        ]);
-
+        await new Promise((r) => setTimeout(r, 1200));
         window.location.href = buildWhatsAppLink({ name, trades, broker });
       });
     });

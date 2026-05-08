@@ -1,0 +1,9 @@
+{
+  "name": "profissaotrader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page Profissão Trader + serverless de captura de leads (SFMC).",
+  "engines": {
+    "node": ">=18"
+  }
+}

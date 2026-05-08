@@ -417,6 +417,19 @@
           </label>
 
           <label class="field">
+            <span class="field__label">Seu e-mail</span>
+            <input
+              type="email"
+              name="email"
+              placeholder="voce@email.com"
+              autocomplete="email"
+              inputmode="email"
+              maxlength="120"
+              required
+            />
+          </label>
+
+          <label class="field">
             <span class="field__label">Você já opera?</span>
             <select name="trades" required>
               <option value="" disabled selected>Selecione uma opção</option>
@@ -880,6 +893,10 @@
           <label class="field">
             <span class="sr-only">Seu CPF</span>
             <input type="text" name="cpf" placeholder="CPF (000.000.000-00)" autocomplete="off" inputmode="numeric" maxlength="14" required data-mask="cpf" />
+          </label>
+          <label class="field">
+            <span class="sr-only">Seu e-mail</span>
+            <input type="email" name="email" placeholder="Seu e-mail" autocomplete="email" inputmode="email" maxlength="120" required />
           </label>
           <label class="field">
             <span class="sr-only">Você já opera?</span>
